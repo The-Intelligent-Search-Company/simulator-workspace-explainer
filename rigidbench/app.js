@@ -1,5 +1,35 @@
 /* Local-only interactions. No analytics or third-party JavaScript. */
 'use strict';
+// Initialize navigation before video enhancements so cases remain independently usable.
+const caseTabs = [...document.querySelectorAll('.case-tabs [role="tab"]')];
+const selectCase = (selected, focus = false) => {
+  const outgoing = document.querySelector('.example:not([hidden]) video');
+  for (const tab of caseTabs) {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  if (focus) selected.focus();
+  // Pause only after navigation has completed; media errors must not block tabs.
+  if (outgoing && outgoing.closest('article').hidden) {
+    try { outgoing.pause(); } catch { /* The selected case remains accessible. */ }
+  }
+};
+caseTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectCase(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % caseTabs.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + caseTabs.length) % caseTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = caseTabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectCase(caseTabs[next], true);
+  });
+});
+
 const allPlayers = [...document.querySelectorAll('.player')];
 for (const player of allPlayers) {
   const video = player.querySelector('video');
@@ -43,33 +73,6 @@ for (const player of allPlayers) {
   // On narrow screens, show the workspace at a readable size; the triptych remains one tap away.
   if (window.matchMedia('(max-width:520px)').matches) player.querySelector('button[data-view=workspace]').click();
 }
-
-// One shared comparison frame; pause outgoing clips when the case changes.
-const caseTabs = [...document.querySelectorAll('.case-tabs [role="tab"]')];
-const selectCase = (selected, focus = false) => {
-  for (const tab of caseTabs) {
-    const active = tab === selected;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    if (!active) panel.querySelector('video').pause();
-    panel.hidden = !active;
-  }
-  if (focus) selected.focus();
-};
-caseTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectCase(tab));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % caseTabs.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + caseTabs.length) % caseTabs.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = caseTabs.length - 1;
-    else return;
-    event.preventDefault();
-    selectCase(caseTabs[next], true);
-  });
-});
 
 const select = document.querySelector('#task-select');
 const tableContainer = document.querySelector('#metrics-table');
