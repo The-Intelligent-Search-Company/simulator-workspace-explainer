@@ -1,5 +1,5 @@
 {
-  "title": "Single simulator workspace \u2014 RigidBench results",
+  "title": "Single simulator workspace — RigidBench results",
   "snapshot_date": "2026-11-29",
   "benchmark": "RigidBench: 100 cases / five rigid-body tasks",
   "generator": "Ruihang/Wan-Move-14B-480P",
@@ -5400,104 +5400,6 @@
         }
       }
     }
-  },
-  "published_comparison": {
-    "source": "https://arxiv.org/html/2608.15555v1",
-    "tables": [
-      "3",
-      "14"
-    ],
-    "columns": [
-      "model",
-      "method",
-      "ATE",
-      "ATE-3D",
-      "SSIM",
-      "LPIPS"
-    ],
-    "rows": [
-      [
-        "Wan 2.2",
-        "Base",
-        0.2,
-        2.64,
-        0.925,
-        0.056
-      ],
-      [
-        "Cosmos 2.5",
-        "Base",
-        0.282,
-        2.84,
-        0.909,
-        0.095
-      ],
-      [
-        "Veo 3.1",
-        "Hosted",
-        0.203,
-        2.47,
-        0.879,
-        0.112
-      ],
-      [
-        "Veo 3.1 Fast",
-        "Hosted",
-        0.204,
-        2.63,
-        0.902,
-        0.1
-      ],
-      [
-        "Kling 3.0",
-        "Hosted",
-        0.186,
-        2.76,
-        0.912,
-        0.13
-      ],
-      [
-        "Seedance 2.0",
-        "Hosted",
-        0.188,
-        2.02,
-        0.735,
-        0.145
-      ],
-      [
-        "Seedance 2.0 Fast",
-        "Hosted",
-        0.187,
-        1.98,
-        0.722,
-        0.157
-      ],
-      [
-        "Grok Imagine",
-        "Hosted",
-        0.189,
-        2.3,
-        0.901,
-        0.081
-      ],
-      [
-        "Wan 2.2 + LoRA",
-        "3,000 updates",
-        0.163,
-        2.59,
-        0.924,
-        0.06
-      ],
-      [
-        "Wan 2.2 + full fine-tuning",
-        "3,000 updates",
-        0.15,
-        2.2,
-        0.925,
-        0.06
-      ]
-    ],
-    "comparability": "Context only. Different backbone, resolution, inference settings, training and finite-case aggregation. No cross-study superiority claim."
   },
   "limitations": [
     "All 100 cases have records, but identity metrics are missing for 5 native, 6 fine-tuned and 8 single-workspace clips; 83 cases are common.",

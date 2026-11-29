@@ -14,4 +14,4 @@ This standalone site has no external runtime dependencies or analytics. It conta
 
 ## RigidBench results · 29 November 2026
 
-[View the visual results page](https://the-intelligent-search-company.github.io/simulator-workspace-explainer/rigidbench/). Three selected comparison videos, all ten matched metrics, per-case scores, a reproducible chart, and separately labeled published benchmark context. This snapshot contains 300 clips across three completed arms; recurrent results are not included. Identity scores have disclosed missingness. No SOTA or general physical-correctness claim is made.
+[View the visual results page](https://the-intelligent-search-company.github.io/simulator-workspace-explainer/rigidbench/). Three selected comparison videos in a tabbed viewer, all ten matched metrics, per-case scores, and a reproducible chart. This snapshot contains 300 clips across three completed arms; recurrent results are not included. Identity scores have disclosed missingness. No SOTA or general physical-correctness claim is made.
