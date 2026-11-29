@@ -10,4 +10,8 @@ An interactive architecture, a selective reading list, and the completed LPV16 s
 
 The 40-case headline is a development comparison over four shared capture configurations. It does not establish physics correctness or continual-workspace benefits. Architecture animations are conceptual illustrations, not measured rollouts.
 
-This standalone site has no external runtime dependencies or analytics. It contains aggregate results, not raw videos, model weights, credentials, or private operational records.
+This standalone site has no external runtime dependencies or analytics. It contains curated generated comparison videos and scientific results. It contains no model weights, credentials, or private operational records.
+
+## RigidBench results · 29 November 2026
+
+[View the visual results page](https://the-intelligent-search-company.github.io/simulator-workspace-explainer/rigidbench/). Three selected comparison videos, all ten matched metrics, per-case scores, a reproducible chart, and separately labeled published benchmark context. This snapshot contains 300 clips across three completed arms; recurrent results are not included. Identity scores have disclosed missingness. No SOTA or general physical-correctness claim is made.
