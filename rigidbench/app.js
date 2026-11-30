@@ -70,22 +70,29 @@ for (const player of allPlayers) {
     else if (player.requestFullscreen) await player.requestFullscreen();
     else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
   });
-  // On narrow screens, show the workspace at a readable size; the triptych remains one tap away.
-  if (window.matchMedia('(max-width:520px)').matches) player.querySelector('button[data-view=workspace]').click();
+  // On narrow screens, show the recurrent workspace at a readable size; the triptych remains one tap away.
+  if (window.matchMedia('(max-width:520px)').matches) player.querySelector('button[data-view=recurrent]').click();
 }
 
 const select = document.querySelector('#task-select');
+const comparisonSelect = document.querySelector('#comparison-select');
 const tableContainer = document.querySelector('#metrics-table');
-const keys = ['N_native','F_finetuned','S_single'];
+const keys = ['N_native','F_finetuned','S_single','R_recurrent'];
+const names = {N_native:'native',F_finetuned:'fine-tuned',S_single:'single',R_recurrent:'recurrent'};
 const fmt = n => n.toFixed(Math.abs(n) >= .01 ? 4 : 6);
 const percent = n => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
 const relative = (value,base,direction) => (value-base)/Math.abs(base)*100*(direction==='higher'?1:-1);
 let dataPromise;
-select.addEventListener('change', async () => {
-  dataPromise ||= fetch('data/results.json').then(r => {if(!r.ok)throw new Error('Data unavailable');return r.json();});
+const renderMetrics = async () => {
+  dataPromise ||= fetch('data/results.json?v=final-v2-four-arms-20261130').then(r => {if(!r.ok)throw new Error('Data unavailable');return r.json();});
   try {
     const data = await dataPromise;
     const metrics = select.value==='all' ? data.metrics : data.per_task[select.value];
+    const selected = comparisonSelect.value;
+    const baselines = keys.filter(k=>k!==selected);
+    tableContainer.querySelectorAll('.comparison-heading').forEach((th,i)=>{
+      th.textContent=`${selected==='R_recurrent'?'R':'S'} vs ${names[baselines[i]]}`;
+    });
     const body = tableContainer.querySelector('tbody');
     body.replaceChildren();
     for (const [metric,m] of Object.entries(metrics)) {
@@ -98,9 +105,12 @@ select.addEventListener('change', async () => {
       add(m.n);
       const values=keys.map(k=>m.means[k]);const best=(m.direction==='higher'?Math.max:Math.min)(...values);
       values.forEach(v=>add(fmt(v),v===best?'best':''));
-      for(const baseline of keys.slice(0,2)){const p=relative(m.means.S_single,m.means[baseline],m.direction);add(percent(p),p>0?'positive':p<0?'negative':'');}
+      for(const baseline of baselines){const p=relative(m.means[selected],m.means[baseline],m.direction);add(percent(p),p>0?'positive':p<0?'negative':'');}
       body.append(row);
     }
-    tableContainer.querySelector('caption').textContent=`Matched means · ${select.options[select.selectedIndex].text}`;
-  } catch { select.setCustomValidity('Could not load task data. Reload the page to retry.');select.reportValidity(); }
-});
+    tableContainer.querySelector('caption').textContent=`Matched means · ${select.options[select.selectedIndex].text} · improvements for ${names[selected]} workspace`;
+    select.setCustomValidity('');
+  } catch { dataPromise=undefined;select.setCustomValidity('Could not load task data. Reload the page to retry.');select.reportValidity(); }
+};
+select.addEventListener('change',renderMetrics);
+comparisonSelect.addEventListener('change',renderMetrics);

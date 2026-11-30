@@ -12,6 +12,6 @@ The 40-case headline is a development comparison over four shared capture config
 
 This standalone site has no external runtime dependencies or analytics. It contains curated generated comparison videos and scientific results. It contains no model weights, credentials, or private operational records.
 
-## RigidBench results · 29 November 2026
+## RigidBench results · 30 November 2026
 
-[View the visual results page](https://the-intelligent-search-company.github.io/simulator-workspace-explainer/rigidbench/). Three selected comparison videos in a tabbed viewer, all ten matched metrics, per-case scores, and a reproducible chart. This snapshot contains 300 clips across three completed arms; recurrent results are not included. Identity scores have disclosed missingness. No SOTA or general physical-correctness claim is made.
+[View the visual results page](https://the-intelligent-search-company.github.io/simulator-workspace-explainer/rigidbench/). Three selected comparison videos in a tabbed viewer, all ten matched metrics, per-case scores, and a reproducible chart. Final returned results contain 400 clips and 400 case records across native, fine-tuned, single and recurrent arms. There are 3,962/4,000 finite metric values; identity is missing for 5/6/8/19 clips respectively. Official evaluation remains incomplete. The graph, task filters and downloads include all four arms; the same watermelon, mango and apple cases now display all four arms in synchronized 2×2 comparisons, with a 147-frame inspection of the three newly added recurrent clips. No SOTA or general physical-correctness claim is made.
